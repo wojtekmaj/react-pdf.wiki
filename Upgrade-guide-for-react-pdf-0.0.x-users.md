@@ -6,7 +6,7 @@ To avoid confusion on what props really mean, some props have been replaced with
 |Removed property|Replaced with property|Comments|
 |---------|------------|--------|
 |`content`|`file`|You can use `file` prop for all types of input now.|
-|`page`|`pageIndex`|`page` was a numer starting from 1. `pageIndex` starts from 0.|
+|`page`|`pageIndex`|`page` was a number starting from 1. `pageIndex` starts from 0.|
 |`onDocumentComplete`|`onDocumentLoad`|`onDocumentComplete` had total number of pages as an argument. `onDocumentLoad` has an object with `total` property (more to come).|
 |`onPageComplete`|`onPageLoad`|`onPageComplete` had human-readable number of pages as an argument. `onPageLoad` has an object with `pageIndex` and `pageNumber` properties (more to come).|
 
