@@ -27,3 +27,10 @@ new webpack.optimize.UglifyJsPlugin({
 +  cache: true,
 }),
 ```
+
+## When I'm trying to load a PDF file from an external source, I'm given a message "Failed to load PDF file.".
+
+If you are sure the URL to the external source you're trying to load is correct, most likely you are experiencing effects of [Same-origin Policy](https://en.m.wikipedia.org/wiki/Same-origin_policy). In order to load files from domains other than your own you can do the following:
+
+* Ask domain owner to include your domain in Access-Control-Allow-Origin HTTP header.
+* Use a server side-proxy that will go around Same-origin policy limitations (beware: that is a potential security issue, so be sure you know what you're doing before creating one).
