@@ -4,9 +4,9 @@ Some performance decrease after React-PDF is added to your bundle is inevitable.
 
 Here are several things you can do to improve this. We're using [React-PDF sample page](https://github.com/wojtekmaj/react-pdf/tree/master/sample) as a benchmark.
 
-|Average bundling time (ms)|Bundle size (bytes)|
-|--|--|
-|35 341|2 994 042|
+### Ensure you're using the most up to date version of Node.js and bundler
+
+Newest versions of Node.js can significantly improve performance of bundlers like Webpack. It works the other way around, too: bundlers like Webpack take advantage of some tricks Node.js can do in the newest versions. It's a good idea to keep them both up to date.
 
 ### Make use of multi-process minifying in UglifyJsPlugin
 
