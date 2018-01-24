@@ -1,4 +1,4 @@
-## My bundling process slowed down significantly with React-PDF. What can I do?
+## Bundling my app with React-PDF is too slow. What can I do?
 
 Some performance decrease after React-PDF is added to your bundle is inevitable. React-PDF uses Mozilla's PDF.js which weighs around 1800 kb before compression.
 
