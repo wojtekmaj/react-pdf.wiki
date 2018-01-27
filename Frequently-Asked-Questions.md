@@ -34,3 +34,5 @@ If you are sure the URL to the external source you're trying to load is correct,
 
 * Ask domain owner to include your domain in Access-Control-Allow-Origin HTTP header.
 * Use a server side-proxy that will go around Same-origin policy limitations (beware: that is a potential security issue, so be sure you know what you're doing before creating one).
+
+[Read more about CORS](https://medium.com/@baphemot/understanding-cors-18ad6b478e2b).
