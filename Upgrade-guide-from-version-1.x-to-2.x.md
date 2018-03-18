@@ -22,3 +22,17 @@ Consider this basic example:
   <Page pageIndex={0} />
 </Document>
 ```
+
+## Removed props
+
+## Renamed props
+
+A lot of changes in version 2.x was around callbacks. In version 1.x, callbacks were not very robust. For example, `onPageError` was called in two distinct situations.
+
+|Removed prop|Replaced with prop|Comments|
+|---------|------------|--------|
+|`onDocumentError`|`onLoadError` in `Document`||
+|`onDocumentLoad`|`onLoadSuccess` in `Document`||
+|`onPageLoad`|`onLoadSuccess` in `Page`||
+|`onPageRender`|`onRenderSuccess` in `Page`||
+|`onPageError|`onLoadError` and `onRenderError` in `Page`||
