@@ -3,7 +3,7 @@
 
 To avoid confusion on what props really mean, some props have been replaced with new ones. Arguments in new callbacks are similar, but slightly modified.
 
-|Removed property|Replaced with property|Comments|
+|Removed prop|Replaced with prop|Comments|
 |---------|------------|--------|
 |`content`|`file`|You can use `file` prop for all types of input now.|
 |`page`|`pageIndex`|`page` was a number starting from 1. `pageIndex` starts from 0.|
