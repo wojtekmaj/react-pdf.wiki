@@ -1,3 +1,5 @@
+* Installing react-file-viewer along React-PDF may result in errors and/or inability to use either.
+
 ## pdf.js-dependent
 
 React-PDF is highly dependent on a super awesome library [pdf.js](http://mozilla.github.io/pdf.js) by Mozilla. However, pdf.js is not supporting PDFs in its full glory, so several things might not work.
