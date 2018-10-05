@@ -21,7 +21,7 @@ It's best to eject your app and use e.g. CopyWebpackPlugin to copy pdf.worker.js
 If you don't want to eject right now, change the configuration to load the worker from an external CDN:
   ```
   import { pdfjs } from 'react-pdf';
-  pdfjs.GlobalWorkerOptions.workerSrc = '//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.550/pdf.worker.js';
+  pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
   ```
 
 ## `ReferenceError: window is not defined`
@@ -39,5 +39,5 @@ It's best to eject your app and use e.g. CopyWebpackPlugin to copy pdf.worker.js
 If you don't want to eject right now, change the configuration to load the worker from an external CDN:
   ```
   import { pdfjs } from 'react-pdf';
-  pdfjs.GlobalWorkerOptions.workerSrc = '//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.550/pdf.worker.js';
+  pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
   ```
