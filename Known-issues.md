@@ -13,7 +13,12 @@ React-PDF is highly dependent on a super awesome library [pdf.js](http://mozilla
 By default React-PDF is looking for its worker under `/pdf.worker.js`. Some applications instead of throwing 404s, return a HTML page for React app to handle the situation. `pdf.worker.js` is expected to be a JavaScript file and is evaluated as such, so this situation results in an error.
 
 * If you use default entry for React-PDF, ensure you're copying `pdf.worker.js` to your dist directory as instructed in README.
-* If you don't have such possibility, for example if you're using Create-React-App and you have not ejected yet, change the configuration to load the worker from an external CDN:
+
+### Create React App
+
+It's best to eject your app and use e.g. CopyWebpackPlugin to copy pdf.worker.js during build.
+
+If you don't want to eject right now, change the configuration to load the worker from an external CDN:
   ```
   import { pdfjs, Document, Page } from 'react-pdf';
   pdfjs.GlobalWorkerOptions.workerSrc = '//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.550/pdf.worker.js';
@@ -24,7 +29,14 @@ By default React-PDF is looking for its worker under `/pdf.worker.js`. Some appl
 This is an issue that's likely to happen if you use Webpack 4 or Create-React-App 2 which uses Webpack 4 internally. It's a [known issue in worker-loader](https://github.com/webpack/webpack/issues/6642).
 
 * If you have access to Webpack configuration, see the issue linked above for a workaround.
-* If you don't have such possibility, for example if you're using Create-React-App and you have not ejected yet, use default entry (`react-pdf` and not `react-pdf/dist/entry.webpack`) and change the configuration to load the worker from an external CDN:
+
+### Create React App
+
+Yse default entry (`react-pdf` and not `react-pdf/dist/entry.webpack`).
+
+It's best to eject your app and use e.g. CopyWebpackPlugin to copy pdf.worker.js during build.
+
+If you don't want to eject right now, change the configuration to load the worker from an external CDN:
   ```
   import { pdfjs, Document, Page } from 'react-pdf';
   pdfjs.GlobalWorkerOptions.workerSrc = '//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.550/pdf.worker.js';
