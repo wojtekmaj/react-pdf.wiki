@@ -43,9 +43,7 @@ export default class Test extends Component {
   };
 
   render() {
-    const {
-      numPages,
-    } = this.state;
+    const { numPages } = this.state;
 
     return (
       <Document
