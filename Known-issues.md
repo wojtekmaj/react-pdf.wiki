@@ -4,9 +4,9 @@ Installing react-file-viewer along React-PDF may result in errors and/or inabili
 
 ## `SyntaxError: expected expression, got '<'`
 
-  By default React-PDF is looking for its worker under `/pdf.worker.js`. Some applications instead of throwing 404s, return a HTML page for React app to handle the situation. `pdf.worker.js` is expected to be a JavaScript file and is evaluated as such, so this situation results in an error.
+By default React-PDF is looking for its worker under `/pdf.worker.js`. Some applications instead of throwing 404s, return a HTML page for React app to handle the situation. `pdf.worker.js` is expected to be a JavaScript file and is evaluated as such, so this situation results in an error.
 
-  If you use default entry for React-PDF, ensure you're copying `pdf.worker.js` to your dist directory as instructed in README.
+If you use default entry for React-PDF, ensure you're copying `pdf.worker.js` to your dist directory as instructed in README.
 
 ### Create React App
 
@@ -26,7 +26,7 @@ This is an issue that's likely to happen if you use Webpack 4 or Create-React-Ap
 
 ### Create React App
 
-Yse default entry (`react-pdf` and not `react-pdf/dist/entry.webpack`).
+Use default entry (`react-pdf` and not `react-pdf/dist/entry.webpack`).
 
 It's best to eject your app and use e.g. CopyWebpackPlugin to copy pdf.worker.js during build.
 
