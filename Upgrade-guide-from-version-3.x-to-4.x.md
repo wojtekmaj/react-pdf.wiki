@@ -32,3 +32,15 @@ const options = {
 ```
 
 Please note that this creates additional possibilities, like setting different options for different `Document` instances.
+
+## SVG rendering works differently
+
+SVG rendering is much closer in how it works to Canvas rendering.
+
+* You can't read text straight off it anymore
+* TextLayer is rendered over it for accessibility and text selection
+* `max-width: 100%` CSS is no longer applied
+
+## `renderAnnotations` was renamed.
+
+If you used `renderAnnotations` prop, you should be using `renderAnnotationLayer` now. `renderAnnotations` is still there for backwards compatibility, but it's no longer guaranteed not to be removed at any given time.
