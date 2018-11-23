@@ -2,18 +2,6 @@
 
 React-PDF 4.x takes advantage of new Context API](https://reactjs.org/docs/context.html) introduced with React 16.3, giving it much improved reliability and stability. Therefore, React <16.3 is not supported.
 
-To update React, run:
-
-```
-npm update react react-dom
-```
-
-or:
-
-```
-yarn upgrade react react-dom
-```
-
 ## Non-worker version is gone
 
 Due to Mozilla's changes in PDF.js, it was no longer possible to create a component that works reliably while keeping workers disabled. Therefore, if you used `entry.noworker` before, you'll have to make necessary updates. Instructions for specific bundlers (Webpack, Parcel, Browserify and others) are to be found in README.
