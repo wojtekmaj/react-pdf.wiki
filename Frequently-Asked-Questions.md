@@ -36,3 +36,57 @@ If you are sure the URL to the external source you're trying to load is correct,
 * Use a server side-proxy that will go around Same-origin policy limitations (beware: that is a potential security issue, so be sure you know what you're doing before creating one).
 
 [Read more about CORS](https://medium.com/@baphemot/understanding-cors-18ad6b478e2b).
+
+## I render `Document`, but nothing is rendered. Why?
+
+If you are using React-PDF like this:
+
+```js
+<Document file="http://example.com/document.pdf" />
+```
+
+then nothing will be rendered. `Document` component only gives its children (and grandchildren, and great-grandchildren…) a "context" on PDF file you're trying to render. React-PDF can do multiple things with PDF file. You can, for example:
+
+* Render a page
+* Render a few pages
+* Render document's outline (Table of Contents) 
+
+so you need to specify what would you like to do. So to render a page, you need to write:
+
+```js
+<Document file="http://example.com/document.pdf">
+  <Page pageNumber={1} />
+</Document>
+```
+
+## React-PDF reloads itself with every render. What's going on?
+
+If you are using React-PDF like this:
+
+```js
+<Document file={{ url: 'http://example.com/document.pdf' }} />
+```
+
+then React-PDF thinks you're giving it new (_referentially unequal_) `file` object with every render. Try it in your browser's console!
+
+```js
+> ({ url: 'http://example.com/document.pdf' }) === ({ url: 'http://example.com/document.pdf' })
+< false // surprise!
+```
+
+To deal with this, you can save `file` object, for example, by assigning it to `this` when URL changes:
+
+```js
+// Called when URL to PDF changes
+onFileChange = (url) => {
+  this.file = { url };
+}
+
+render() {
+  return (
+    <Document file={this.file} />
+  );
+}
+```
+
+This way React-PDF will get the same object with each render.
