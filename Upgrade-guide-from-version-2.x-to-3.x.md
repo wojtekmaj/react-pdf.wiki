@@ -6,7 +6,7 @@ To ensure testability and easier styling, some class names were changed. If you 
 
 |Old className              |New className               |
 |---------------------------|----------------------------|
-|ReactPDF__Document         |react-pdf__document         |
+|ReactPDF__Document         |react-pdf__Document         |
 |ReactPDF__Page             |react-pdf__Page             |
 |ReactPDF__Page__annotations|react-pdf__Page__annotations|
 |ReactPDF__Page__canvas     |react-pdf__Page__canvas     |
