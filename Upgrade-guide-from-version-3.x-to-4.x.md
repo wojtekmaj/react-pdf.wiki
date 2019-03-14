@@ -1,6 +1,6 @@
 ## React <16.3 is not supported
 
-React-PDF 4.x takes advantage of new Context API](https://reactjs.org/docs/context.html) introduced with React 16.3, giving it much improved reliability and stability. Therefore, React <16.3 is not supported.
+React-PDF 4.x takes advantage of new [Context API](https://reactjs.org/docs/context.html) introduced with React 16.3, giving it much improved reliability and stability. Therefore, React <16.3 is not supported.
 
 ## Non-worker version is gone
 
