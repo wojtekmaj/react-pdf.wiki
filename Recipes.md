@@ -171,7 +171,7 @@ export default class Test extends Component {
     const { searchText } = this.state;
 
     return (
-      <>
+      <React.Fragment>
         <Document
           file={samplePDF}
           onLoadSuccess={this.onDocumentLoadSuccess}
@@ -185,7 +185,7 @@ export default class Test extends Component {
           <label htmlFor="search">Search:</label>
           <input type="search" id="search" value={searchText} onChange={this.onChange} />
         </div>
-      </>
+      </React.Fragment>
     );
   }
 }
