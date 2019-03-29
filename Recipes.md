@@ -99,7 +99,7 @@ export default class Test extends Component {
     const { numPages, pageNumber } = this.state;
 
     return (
-      <>
+      <React.Fragment>
         <Document
           file={samplePDF}
           onLoadSuccess={this.onDocumentLoadSuccess}
@@ -125,7 +125,7 @@ export default class Test extends Component {
             Next
           </button>
         </div>
-      </>
+      </React.Fragment>
     );
   }
 }
