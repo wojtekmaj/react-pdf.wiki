@@ -190,3 +190,33 @@ export default class Test extends Component {
   }
 }
 ```
+
+## Display interactive Table of Contents
+
+```js
+import React, { Component } from 'react';
+import { Document, Outline, Page } from 'react-pdf';
+
+import samplePDF from './test.pdf';
+
+export default class Test extends Component {
+  state = {
+    pageNumber: 1,
+  };
+
+  onItemClick = ({ pageNumber }) => this.setState({ pageNumber });
+
+  render() {
+    const { pageNumber } = this.state;
+
+    return (
+      <Document file={samplePDF}>
+        <Outline onItemClick={this.onItemClick} />
+        <Page
+          pageNumber={pageNumber || 1}
+        />
+      </Document>
+    );
+  }
+}
+```
