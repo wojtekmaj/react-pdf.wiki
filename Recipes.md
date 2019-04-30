@@ -1,3 +1,5 @@
+**Note:** For the sake of clarity, the examples provided are using experimental class properties syntax, support of which may be enabled using `@babel/plugin-proposal-class-properties` plugin.
+
 ## Display single page
 
 ```js
