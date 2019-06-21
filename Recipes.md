@@ -195,6 +195,8 @@ export default class Test extends Component {
 
 ## Display interactive Table of Contents
 
+Note that this example is nearly identical to the next one. `onItemClick` can be both used in `Document` and `Outline` components.
+
 ```js
 import React, { Component } from 'react';
 import { Document, Outline, Page } from 'react-pdf';
@@ -214,6 +216,40 @@ export default class Test extends Component {
     return (
       <Document file={samplePDF}>
         <Outline onItemClick={this.onItemClick} />
+        <Page
+          pageNumber={pageNumber || 1}
+        />
+      </Document>
+    );
+  }
+}
+```
+
+## Handle external links
+
+Note that this example is nearly identical to the previous one. `onItemClick` can be both used in `Document` and `Outline` components.
+
+```js
+import React, { Component } from 'react';
+import { Document, Outline, Page } from 'react-pdf';
+
+import samplePDF from './test.pdf';
+
+export default class Test extends Component {
+  state = {
+    pageNumber: 1,
+  };
+
+  onItemClick = ({ pageNumber }) => this.setState({ pageNumber });
+
+  render() {
+    const { pageNumber } = this.state;
+
+    return (
+      <Document
+        file={samplePDF}
+        onItemClick={this.onItemClick}
+      >
         <Page
           pageNumber={pageNumber || 1}
         />
