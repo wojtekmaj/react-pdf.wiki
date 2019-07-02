@@ -4,7 +4,7 @@
 
 ```js
 import React, { Component } from 'react';
-import { Document, Page } from 'react-pdf/src/entry.webpack';
+import { Document, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
 
