@@ -192,9 +192,7 @@ export default function Test() {
   return (
     <Document file={samplePDF}>
       <Outline onItemClick={onItemClick} />
-      <Page
-        pageNumber={pageNumber || 1}
-      />
+      <Page pageNumber={pageNumber || 1} />
     </Document>
   );
 }
@@ -222,9 +220,7 @@ export default function Test() {
       file={samplePDF}
       onItemClick={onItemClick}
     >
-      <Page
-        pageNumber={pageNumber || 1}
-      />
+      <Page pageNumber={pageNumber || 1} />
     </Document>
   );
 }
