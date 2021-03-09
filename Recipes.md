@@ -158,7 +158,7 @@ export default function Test() {
       >
         <Page
           pageNumber={1}
-          customTextRenderer={textRenderer(searchText)}
+          customTextRenderer={textRenderer}
         />
       </Document>
       <div>
