@@ -1,1 +1,0 @@
-https://github.com/wojtekmaj/react-pdf.wiki.git
