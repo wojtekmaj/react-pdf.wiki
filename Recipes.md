@@ -115,7 +115,7 @@ export default function Test() {
 ## Highlight text on the page
 
 ```js
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Document, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
@@ -142,9 +142,12 @@ function highlightPattern(text, pattern) {
 export default function Test() {
   const [searchText, setSearchText] = useState('');
 
-  const textRenderer = useMemo((textItem) => {
-    return highlightPattern(textItem.str, searchText);
-  }, [searchText]);
+  const textRenderer = useCallback(
+    (textItem) => {
+      return highlightPattern(textItem.str, searchText);
+    },
+    [searchText]
+  );
 
   function onChange(event) {
     setSearchText(event.target.value);
@@ -152,10 +155,7 @@ export default function Test() {
 
   return (
     <>
-      <Document
-        file={samplePDF}
-        onLoadSuccess={onDocumentLoadSuccess}
-      >
+      <Document file={samplePDF}>
         <Page
           pageNumber={1}
           customTextRenderer={textRenderer}
