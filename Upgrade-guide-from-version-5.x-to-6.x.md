@@ -32,3 +32,7 @@ Previously, `onGetTextSuccess` only got `items`. To fix your callback, all you n
 +function onGetTextSuccess({ items }) {
   // …
 ```
+
+## `preact-render-to-string` must be installed when React-PDF is used with Preact
+
+Preact was not officially supported in React-PDF 5.x, but it appeared to work without any issues. React-PDF 6.x will continue to work with Preact. However, if you want to use text layer in PDFs rendered by React-PDF, you'll need to also install `preact-render-to-string` package.
