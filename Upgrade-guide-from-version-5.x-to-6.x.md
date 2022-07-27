@@ -33,6 +33,10 @@ Previously, `onGetTextSuccess` only got `items`. To fix your callback, all you n
   // …
 ```
 
+## `file-loader` must be manually installed when React-PDF is used with Webpack 4
+
+To resolve peer dependency warnings on bundlers other than Webpack, `file-loader` was changed from being a direct dependency to being an optional peer dependency. React-PDF 6.x will continue to work with Webpack 4. However, if you want to use it with Webpack 4, you'll need to manually install `file-loader` package.
+
 ## `preact-render-to-string` must be installed when React-PDF is used with Preact
 
 Preact was not officially supported in React-PDF 5.x, but it appeared to work without any issues. React-PDF 6.x will continue to work with Preact. However, if you want to use text layer in PDFs rendered by React-PDF, you'll need to also install `preact-render-to-string` package.
