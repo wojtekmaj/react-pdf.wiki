@@ -15,7 +15,7 @@ The following browsers are supported in React-PDF v6:
 
 If you need to support older browsers, you will need to use React-PDF v5. If you need to support Internet Explorer 11, you will need to use React-PDF v4.
 
-## TextLayer CSS must now be imported
+## TextLayer CSS must now be manually imported
 
 If you want to use text layer in PDFs rendered by React-PDF, then you would need to include stylesheet necessary for text layer to be correctly displayed like so:
 
