@@ -26,7 +26,11 @@ No action is required, but you should be aware that older browsers may not work 
 
 You may extend the list of supported browsers by providing additional polyfills (e.g. for `Array.prototype.at`, `Promise.allSettled` or `Promise.withResolvers`). 
 
-In particular, you may need `Promise.withResolvers` polyfill when running Node.js versions older than 22.0.0.
+In particular, you may need the latter when running Node.js versions older than 22.0.0 if you encounter the following error:
+
+```
+TypeErro: Promise.withResolvers is not a function
+```
 
 ## Node.js-based tests may require a workaround
 
