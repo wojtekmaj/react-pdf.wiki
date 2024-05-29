@@ -29,7 +29,7 @@ You may extend the list of supported browsers by providing additional polyfills 
 In particular, you may need the latter when running Node.js versions older than 22.0.0 if you encounter the following error:
 
 ```
-TypeErro: Promise.withResolvers is not a function
+TypeError: Promise.withResolvers is not a function
 ```
 
 ## Node.js-based tests may require a workaround
