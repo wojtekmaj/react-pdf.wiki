@@ -10,22 +10,24 @@ Depending on your configuration, you may need to apply additional changes to you
 
 `svg` `renderMode` has been deprecated a long time ago and we actively discouraged it from being used. Unfortunately, there's no alternative at this time.
 
-## Dropped support for older browsers
+## Dropped support for older browsers and Node.js versions
 
 No action is required on coding side, but you should be aware that older browsers may not work correctly or even at all.
 
-- Dropped support for browsers not supporting `structuredClone` (e.g. Chrome <98) unless polyfilled
-- Dropped support for browsers not supporting `Promise.withResolvers` (e.g. Chrome <119) unless polyfilled
+- Dropped support for runtimes not supporting `structuredClone` (e.g. Chrome <98) unless polyfilled
+- Dropped support for runtimes not supporting `Promise.withResolvers` (e.g. Chrome <119, Node.js <22) unless polyfilled
 
-## Node.js-based tests may be harder to run
+## Node.js-based tests may require more wiring
 
-Because the way PDF.js imports additional packages has changed, you may encounter a cryptic error:
+Here are some of the most common errors people may encounter after upgrade.
 
-```
-TypeError: Cannot read properties of undefined (reading 'createCanvas')
-```
+### SyntaxError: Unexpected token 'export'
 
-While we work with Mozilla to establish a definite solution, the following patch for `pdfjs-dist` may help:
+This is an error that's likely to pop up if you still run your tests using Jest. While it is possible to work around this issue by adjusting `transformIgnorePatterns` and or [enabling experimental ECMAScript modules support](https://jestjs.io/docs/ecmascript-modules), I wholeheartedly recommend you migrating to Vitest. You'll see this error popping up more and more often as the industry migrates towards ESM future.
+
+### TypeError: Cannot read properties of undefined (reading 'createCanvas')
+
+You may encounter this rather cryptic error because the way PDF.js imports additional packages has changed. While we work with Mozilla to establish a definite solution, the following patch for `pdfjs-dist` may help:
 
 ```diff
 diff --git a/build/pdf.mjs b/build/pdf.mjs
