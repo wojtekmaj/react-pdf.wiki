@@ -6,26 +6,35 @@ All occurrences of:
 
 Depending on your configuration, you may need to apply additional changes to your configuration (e.g. Webpack, Jest) to make your application work again.
 
+## PDF.js is now an ESM module.
+
+No action should be required, but there is an error that's likely to pop up if you still run your tests using Jest:
+
+```
+SyntaxError: Unexpected token 'export'
+```
+
+While it is possible to work around this issue by adjusting `transformIgnorePatterns` and/or [enabling experimental ECMAScript modules support](https://jestjs.io/docs/ecmascript-modules), I wholeheartedly recommend you [migrating to Vitest](https://vitest.dev/guide/migration.html#migrating-from-jest). You'll see this error popping up more and more often as the industry migrates towards ESM future. Save yourself the trouble.
+
 ## Removed deprecated `svg` `renderMode`
 
 `svg` `renderMode` has been deprecated a long time ago and we actively discouraged it from being used. Unfortunately, there's no alternative at this time.
 
 ## Dropped support for older browsers and Node.js versions
 
-No action is required on coding side, but you should be aware that older browsers may not work correctly or even at all.
+No action is required, but you should be aware that older browsers may not work correctly or even at all.
 
-- Dropped support for runtimes not supporting `structuredClone` (e.g. Chrome <98) unless polyfilled
-- Dropped support for runtimes not supporting `Promise.withResolvers` (e.g. Chrome <119, Node.js <22) unless polyfilled
+You may extend the list of supported browsers by providing additional polyfills (e.g. for `Array.prototype.at`, `Promise.allSettled` or `Promise.withResolvers`). 
 
-## Node.js-based tests may require more wiring
+In particular, you may need `Promise.withResolvers` polyfill when running Node.js versions older than 22.0.0.
 
-Here are some of the most common errors people may encounter after upgrade.
+## Node.js-based tests may require a workaround
 
-### SyntaxError: Unexpected token 'export'
+If your tests go as deep as to rendering actual canvas using `node-canvas`, you may encounter the following error:
 
-This is an error that's likely to pop up if you still run your tests using Jest. While it is possible to work around this issue by adjusting `transformIgnorePatterns` and or [enabling experimental ECMAScript modules support](https://jestjs.io/docs/ecmascript-modules), I wholeheartedly recommend you migrating to Vitest. You'll see this error popping up more and more often as the industry migrates towards ESM future.
-
-### TypeError: Cannot read properties of undefined (reading 'createCanvas')
+```
+TypeError: Cannot read properties of undefined (reading 'createCanvas')
+```
 
 You may encounter this rather cryptic error because the way PDF.js imports additional packages has changed. While we work with Mozilla to establish a definite solution, the following patch for `pdfjs-dist` may help:
 
