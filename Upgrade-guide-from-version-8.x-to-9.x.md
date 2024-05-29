@@ -14,7 +14,6 @@ Depending on your configuration, you may need to apply additional changes to you
 
 No action is required on coding side, but you should be aware that older browsers may not work correctly or even at all.
 
-- Raised minimum version of Safari to 16.4
 - Dropped support for browsers not supporting `structuredClone` (e.g. Chrome <98) unless polyfilled
 - Dropped support for browsers not supporting `Promise.withResolvers` (e.g. Chrome <119) unless polyfilled
 
