@@ -69,7 +69,7 @@ Using Next.js Pages Router, you may encounter the following error:
 ESM packages (pdfjs-dist/build/pdf.worker.min.mjs) need to be imported.
 ```
 
-To fix this, set `experiments.esmExternals` to `loose` in your Next.js config.
+To fix this, set `experimental.esmExternals` to `loose` in your Next.js config.
 
 [Read more about the issue](https://nextjs.org/docs/messages/import-esm-externals)
 
