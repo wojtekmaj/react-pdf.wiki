@@ -60,3 +60,25 @@ index 003035596c3797888692cafd43f9466f96607d55..e69bc909492626f188ccff66b24a8d58
        fs,
        http,
 ```
+
+## Next.js Pages Router-based applications may require a workaround
+
+Using Next.js Pages Router, you may encounter the following error:
+
+```
+ESM packages (pdfjs-dist/build/pdf.worker.min.mjs) need to be imported.
+```
+
+To fix this, set `experiments.esmExternals` to `loose` in your Next.js config.
+
+[Read more about the issue](https://nextjs.org/docs/messages/import-esm-externals)
+
+## Webpack-based applications may require a workaround
+
+Using Webpack, you may encounter the following error:
+
+```
+Uncaught TypeError: Object.defineProperty called on non-object
+```
+
+To fix this, set `devtool` to anything _other_ than `eval-*`.
