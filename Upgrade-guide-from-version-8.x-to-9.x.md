@@ -61,9 +61,9 @@ index 003035596c3797888692cafd43f9466f96607d55..e69bc909492626f188ccff66b24a8d58
        http,
 ```
 
-## Next.js applications may require a workaround
+## Applications using older versions of Next.js may require a workaround
 
-Using Next.js, you may encounter the following error:
+Using older versions of Next.js, you may encounter the following error:
 
 ```
 'import', and 'export' cannot be used outside of module code
@@ -71,7 +71,9 @@ Using Next.js, you may encounter the following error:
 
 To fix this, set `swcMinify` to `false` in your Next.js config.
 
-## Next.js Pages Router-based applications may require a workaround
+This issue has been fixed in [this PR](https://github.com/vercel/next.js/pull/66817) and once merged, this workaround will become obsolete.
+
+## Applications using Next.js Pages Router may require a workaround
 
 Using Next.js Pages Router, you may encounter the following error:
 
