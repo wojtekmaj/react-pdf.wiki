@@ -71,7 +71,7 @@ Using older versions of Next.js, you may encounter the following error:
 
 To fix this, set `swcMinify` to `false` in your Next.js config.
 
-This issue has been fixed in [this PR](https://github.com/vercel/next.js/pull/66817) and once merged, this workaround will become obsolete.
+This issue has been fixed in [this PR](https://github.com/vercel/next.js/pull/66817) and has been released in [v15.0.0-canary.53](https://github.com/vercel/next.js/releases/tag/v15.0.0-canary.53). From this version onwards, the workaround is obsolete.
 
 ## Applications using Next.js Pages Router may require a workaround
 
