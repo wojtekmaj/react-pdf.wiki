@@ -10,7 +10,7 @@ While it is possible to work around this issue by adjusting `transformIgnorePatt
 
 ## In Next.js, you may change the way you load the module that imports `react-pdf`
 
-When using Next.js Pages Router, we always recommended to [disable SSR](https://nextjs.org/docs/pages/building-your-application/optimizing/lazy-loading#with-no-ssr) when importing the component you're using this code in.
+When using Next.js Pages Router, we always recommended to [skip SSR](https://nextjs.org/docs/pages/building-your-application/optimizing/lazy-loading#with-no-ssr) when importing the module you're using this code in.
 
 Now, the same practice is recommended for App Router as well.
 
