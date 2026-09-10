@@ -1,3 +1,49 @@
+## React 19 is required
+
+Upgrade `react` and `react-dom` to version 19 or later, along with `@types/react` and `@types/react-dom` if you use TypeScript. Support for React 16.8, 17, and 18 has been dropped.
+
+Preact users need a `preact/compat` version with React's `use` API.
+
+## Suspense and Error Boundaries are enabled by default
+
+`Document`, `Page`, `Thumbnail`, and `Outline` now suspend while loading and send failures to the nearest Error Boundary. Move your loading and error UI into boundary fallbacks:
+
+```tsx
+import { Suspense } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
+import { Document, Page } from 'react-pdf';
+
+<ErrorBoundary fallback={<p>Could not load PDF.</p>}>
+  <Suspense fallback={<p>Loading PDF…</p>}>
+    <Document file={file}>
+      <Page pageNumber={1} />
+    </Document>
+  </Suspense>
+</ErrorBoundary>;
+```
+
+Install `react-error-boundary` for this example, or use your application's existing Error Boundary. No React-PDF provider is needed.
+
+Suspense waits for document, page, or outline data. Canvas, text, annotations, and the structure tree still render progressively; their failures also reach the Error Boundary. `noData` continues to handle empty input.
+
+### Keep the previous loading and error behavior
+
+Set `suspense={false}` to continue using the `loading` and `error` props:
+
+```tsx
+<Document error="Could not load PDF." file={file} loading="Loading PDF…" suspense={false}>
+  <Page pageNumber={1} />
+</Document>
+```
+
+Children inherit the document's setting and can override it. Set `suspense={false}` explicitly on standalone `Page`, `Thumbnail`, or `Outline` components if needed.
+
+### Callbacks and retries
+
+Load callbacks remain available, but success callbacks run after the consuming component commits. Keep password and progress UI outside the suspended viewer.
+
+Loads with matching `file` and `options` are shared, including their initial password/progress handlers. Keep object props stable. To retry a failed load, reset the Error Boundary **and** pass fresh `options`, for example `setOptions((options) => ({ ...options }))`. Resetting the boundary alone reuses the cached error.
+
 ## Dropped support for older browsers and Node.js versions
 
 React-PDF continues to support the latest versions of all major modern browsers. PDF.js 6 requires Chrome 125 or newer and Safari 18 or newer, including iOS 18. These minimums also apply to the legacy PDF.js build; switching to the legacy worker will not restore support for Safari 16 or 17.
