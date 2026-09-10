@@ -1,5 +1,3 @@
-This guide covers the upcoming React-PDF 11.x release. The PDF.js 6 upgrade is tracked in [#2142](https://github.com/wojtekmaj/react-pdf/pull/2142).
-
 ## Dropped support for older browsers and Node.js versions
 
 React-PDF continues to support the latest versions of all major modern browsers. PDF.js 6 requires Chrome 125 or newer and Safari 18 or newer, including iOS 18. These minimums also apply to the legacy PDF.js build; switching to the legacy worker will not restore support for Safari 16 or 17.
