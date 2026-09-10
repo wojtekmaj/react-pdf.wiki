@@ -42,7 +42,25 @@ Children inherit the document's setting and can override it. Set `suspense={fals
 
 Load callbacks remain available, but success callbacks run after the consuming component commits. Keep password and progress UI outside the suspended viewer.
 
-Loads with matching `file` and `options` are shared, including their initial password/progress handlers. Keep object props stable. To retry a failed load, reset the Error Boundary **and** pass fresh `options`, for example `setOptions((options) => ({ ...options }))`. Resetting the boundary alone reuses the cached error.
+Suspense compares plain `file`/`options` objects by value. Keep binary inputs, workers, and range transports outside the suspended subtree. Concurrent initial loads may share password/progress handlers.
+
+Place the Error Boundary around `Document` so resetting it retries the entire load:
+
+```tsx
+<ErrorBoundary
+  fallbackRender={({ resetErrorBoundary }) => (
+    <button onClick={resetErrorBoundary}>Retry</button>
+  )}
+>
+  <Suspense fallback={<p>Loading PDF…</p>}>
+    <Document file={file}>
+      <Page pageNumber={1} />
+    </Document>
+  </Suspense>
+</ErrorBoundary>;
+```
+
+To reload a mounted document explicitly, change its React `key`.
 
 ## Dropped support for older browsers and Node.js versions
 
