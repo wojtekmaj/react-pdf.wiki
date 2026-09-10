@@ -1,3 +1,5 @@
+React-PDF 11 updates PDF.js from 5.4.296 to 6.3.289 and enables React Suspense and Error Boundaries by default. For the previous API, see the [React-PDF 10.x documentation](https://github.com/wojtekmaj/react-pdf/blob/v10.x/packages/react-pdf/README.md).
+
 ## React 19 is required
 
 Upgrade `react` and `react-dom` to version 19 or later, along with `@types/react` and `@types/react-dom` if you use TypeScript. Support for React 16.8, 17, and 18 has been dropped.
@@ -42,7 +44,21 @@ Children inherit the document's setting and can override it. Set `suspense={fals
 
 Load callbacks remain available, but success callbacks run after the consuming component commits. Keep password and progress UI outside the suspended viewer.
 
-Suspense compares plain `file`/`options` objects by value. Keep binary inputs, workers, and range transports outside the suspended subtree. Concurrent initial loads may share password/progress handlers.
+Suspense compares plain `file`/`options` objects by value. Keep binary inputs, workers, and range transports outside the suspended subtree. Concurrent initial loads may share password/progress handlers, and superseded loads may still call them. Do not rely on unmounting a viewer to immediately stop these callbacks.
+
+Use `startTransition` when changing the file or page to keep previously revealed content visible while the new data loads:
+
+```tsx
+import { startTransition } from 'react';
+
+function changePage(pageNumber: number) {
+  startTransition(() => {
+    setPageNumber(pageNumber);
+  });
+}
+```
+
+Here, `setPageNumber` updates state in a component outside the suspended viewer. Suspense waits for page data; it does not wait for the canvas to finish painting.
 
 Place the Error Boundary around `Document` so resetting it retries the entire load:
 
@@ -64,9 +80,11 @@ To reload a mounted document explicitly, change its React `key`.
 
 ## Dropped support for older browsers and Node.js versions
 
-React-PDF continues to support the latest versions of all major modern browsers. PDF.js 6 requires Chrome 125 or newer and Safari 18 or newer, including iOS 18. These minimums also apply to the legacy PDF.js build; switching to the legacy worker will not restore support for Safari 16 or 17.
+React-PDF supports the latest versions of all major modern browsers.
 
-If you use PDF.js in Node.js, use Node.js 22.13.0 or newer in the 22.x series, or Node.js 24 or newer.
+Minimum browser requirements are Chrome 125 and Safari 18 (iOS 18). Versions below the latest releases, but meeting these minimums, may require additional polyfills, bundler transpilation, and the legacy PDF.js worker.
+
+React-PDF requires Node.js 22.13.0 or newer.
 
 See the [browser compatibility changes](https://github.com/mozilla/pdf.js/pull/21152) and [PDF.js package requirements](https://github.com/mozilla/pdf.js/blob/v6.3.289/gulpfile.mjs#L3351-L3353).
 
@@ -143,6 +161,8 @@ Use `.get()` for map lookups and `.has()` to check permissions:
 ```
 
 For iteration, replace `Object.entries(result)` with `result.entries()`. Custom document information returned as `info.Custom` by `pdf.getMetadata()` is also a `Map` when present; the outer `info` object is unchanged.
+
+In `pdfjs-dist` 6.3.289, the TypeScript declaration for `getMarkInfo()` still describes an object, although the runtime returns a `Map`. TypeScript users accessing these flags should account for this upstream declaration mismatch.
 
 See the [6.1](https://github.com/mozilla/pdf.js/releases/tag/v6.1.200), [6.2](https://github.com/mozilla/pdf.js/releases/tag/v6.2.108), and [6.3](https://github.com/mozilla/pdf.js/releases/tag/v6.3.289) release notes for these API changes.
 

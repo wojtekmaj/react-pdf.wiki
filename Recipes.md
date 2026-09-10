@@ -1,16 +1,23 @@
+These recipes use React-PDF 11. Configure the [PDF.js worker](https://github.com/wojtekmaj/react-pdf#configure-pdfjs-worker) in the same module as your viewer and import the text and annotation styles you need. Install `react-error-boundary` for these examples, or use your own Error Boundary.
+
 ## Display single page
 
 ```js
-import React from 'react';
+import { Suspense } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Document, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
 
 export default function Test() {
   return (
-    <Document file={samplePDF}>
-      <Page pageNumber={1} />
-    </Document>
+    <ErrorBoundary fallback={<p>Could not load PDF.</p>}>
+      <Suspense fallback={<p>Loading PDF…</p>}>
+        <Document file={samplePDF}>
+          <Page pageNumber={1} />
+        </Document>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 ```
@@ -20,7 +27,8 @@ export default function Test() {
 Please note that this approach may cause performance issues.
 
 ```js
-import React, { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Document, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
@@ -33,20 +41,24 @@ export default function Test() {
   }
 
   return (
-    <Document
-      file={samplePDF}
-      onLoadSuccess={onDocumentLoadSuccess}
-    >
-      {Array.from(
-        new Array(numPages),
-        (el, index) => (
-          <Page
-            key={`page_${index + 1}`}
-            pageNumber={index + 1}
-          />
-        ),
-      )}
-    </Document>
+    <ErrorBoundary fallback={<p>Could not load PDF.</p>}>
+      <Suspense fallback={<p>Loading PDF…</p>}>
+        <Document
+          file={samplePDF}
+          onLoadSuccess={onDocumentLoadSuccess}
+        >
+          {Array.from(
+            new Array(numPages),
+            (el, index) => (
+              <Page
+                key={`page_${index + 1}`}
+                pageNumber={index + 1}
+              />
+            ),
+          )}
+        </Document>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 ```
@@ -54,7 +66,8 @@ export default function Test() {
 ## Display single page with navigation
 
 ```js
-import React, { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Document, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
@@ -82,12 +95,16 @@ export default function Test() {
 
   return (
     <>
-      <Document
-        file={samplePDF}
-        onLoadSuccess={onDocumentLoadSuccess}
-      >
-        <Page pageNumber={pageNumber} />
-      </Document>
+      <ErrorBoundary fallback={<p>Could not load PDF.</p>}>
+        <Suspense fallback={<p>Loading PDF…</p>}>
+          <Document
+            file={samplePDF}
+            onLoadSuccess={onDocumentLoadSuccess}
+          >
+            <Page pageNumber={pageNumber} />
+          </Document>
+        </Suspense>
+      </ErrorBoundary>
       <div>
         <p>
           Page {pageNumber || (numPages ? 1 : '--')} of {numPages || '--'}
@@ -115,7 +132,8 @@ export default function Test() {
 ## Highlight text on the page
 
 ```js
-import React, { useCallback, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Document, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
@@ -138,12 +156,16 @@ export default function Test() {
 
   return (
     <>
-      <Document file={samplePDF}>
-        <Page
-          pageNumber={1}
-          customTextRenderer={textRenderer}
-        />
-      </Document>
+      <ErrorBoundary fallback={<p>Could not load PDF.</p>}>
+        <Suspense fallback={<p>Loading PDF…</p>}>
+          <Document file={samplePDF}>
+            <Page
+              pageNumber={1}
+              customTextRenderer={textRenderer}
+            />
+          </Document>
+        </Suspense>
+      </ErrorBoundary>
       <div>
         <label htmlFor="search">Search:</label>
         <input type="search" id="search" value={searchText} onChange={onChange} />
@@ -155,10 +177,11 @@ export default function Test() {
 
 ## Display interactive Table of Contents
 
-Note that this example is nearly identical to the next one. `onItemClick` can be both used in `Document` and `Outline` components.
+Note that this example is nearly identical to the next one. `onItemClick` can be used in `Document` and `Outline` components.
 
 ```js
-import React, { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Document, Outline, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
@@ -171,20 +194,25 @@ export default function Test() {
   }
 
   return (
-    <Document file={samplePDF}>
-      <Outline onItemClick={onItemClick} />
-      <Page pageNumber={pageNumber || 1} />
-    </Document>
+    <ErrorBoundary fallback={<p>Could not load PDF.</p>}>
+      <Suspense fallback={<p>Loading PDF…</p>}>
+        <Document file={samplePDF}>
+          <Outline onItemClick={onItemClick} />
+          <Page pageNumber={pageNumber || 1} />
+        </Document>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 ```
 
-## Handle external links
+## Handle internal links
 
-Note that this example is nearly identical to the previous one. `onItemClick` can be both used in `Document` and `Outline` components.
+Note that this example is nearly identical to the previous one. `onItemClick` can be used in `Document` and `Outline` components.
 
 ```js
-import React, { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Document, Outline, Page } from 'react-pdf';
 
 import samplePDF from './test.pdf';
@@ -197,12 +225,16 @@ export default function Test() {
   }
 
   return (
-    <Document
-      file={samplePDF}
-      onItemClick={onItemClick}
-    >
-      <Page pageNumber={pageNumber || 1} />
-    </Document>
+    <ErrorBoundary fallback={<p>Could not load PDF.</p>}>
+      <Suspense fallback={<p>Loading PDF…</p>}>
+        <Document
+          file={samplePDF}
+          onItemClick={onItemClick}
+        >
+          <Page pageNumber={pageNumber || 1} />
+        </Document>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 ```

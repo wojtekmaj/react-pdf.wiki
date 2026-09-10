@@ -1,3 +1,11 @@
+## React-PDF 11
+
+For loading and error handling, browser requirements, and PDF.js API changes, see the [10.x to 11.x upgrade guide](https://github.com/wojtekmaj/react-pdf/wiki/Upgrade-guide-from-version-10.x-to-11.x).
+
+If a worker request returns HTML instead of JavaScript, verify its URL and follow the current [worker configuration instructions](https://github.com/wojtekmaj/react-pdf#configure-pdfjs-worker). Current workers use the `.mjs` extension.
+
+The notes below describe older React-PDF versions and tooling. Their `.js` worker paths and removed entry points do not apply to React-PDF 11.
+
 ## Compatibility with react-file-viewer
 
 Installing react-file-viewer along React-PDF may result in errors and/or inability to use either.

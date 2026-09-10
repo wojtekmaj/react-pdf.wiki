@@ -1,3 +1,5 @@
+For React-PDF 11, wrap your viewer in `Suspense` and an Error Boundary as shown in [Recipes](https://github.com/wojtekmaj/react-pdf/wiki/Recipes), or set `suspense={false}` on `Document` to keep the previous loading and error UI.
+
 ## When I'm trying to load a PDF file from an external source, I'm given a message "Failed to load PDF file.".
 
 Most common cause of this issue is a network problem of some kind. Check if the URL you're loading the PDF file from is correct.
@@ -32,6 +34,10 @@ so you need to specify what would you like to do. So to render a page, you need 
 ```
 
 ## React-PDF reloads itself with every render or fetches a file twice. What's going on?
+
+With React-PDF 11's default Suspense mode, plain `file` and `options` objects are compared by value. Keep binary inputs, workers, and range transports outside the suspended subtree; `useMemo` inside a component that suspends on its initial render does not keep those inputs stable across retries.
+
+The advice below applies to `suspense={false}` and React-PDF 10 or earlier.
 
 If you are using React-PDF like this:
 
